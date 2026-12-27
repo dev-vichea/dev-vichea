@@ -187,13 +187,16 @@ def language_card(items):
     return card(", ".join(f"{name} {share}%" for name,share in items), 360, 212, body)
 
 
-def landscape():
+def landscape(compact):
     centers = [130, 360, 590]
     clear = [(x-94, 20, x+94, 45) for x in centers]
     clear.extend((x-85, 50, x+90, 100) for x in centers)
+    if compact:
+        clear.append((180, 19, 540, 100))
     body = [stars(720, 164, 42, clear)]
     for x,y in [(33,41),(237,29),(472,52),(682,20),(114,112),(400,9),(538,108)]:
-        body.append(sparkle(x, y, LILAC))
+        if not compact or y < 13 or y > 100:
+            body.append(sparkle(x, y, LILAC))
     rng = Random(2)
     for layer, color in enumerate(("#633975","#432658","#271638")):
         for x in range(0,720,6):
@@ -235,8 +238,8 @@ FIRE = [
 ]
 
 
-def streak_card(values):
-    body = landscape()
+def streak_card(values, compact=False):
+    body = landscape(compact)
     body.append('<circle cx="360" cy="143" r="76" fill="url(#glow)"/>')
     cat = [
         ".p......p......",
@@ -256,26 +259,32 @@ def streak_card(values):
                                          "w":"#fff9c6", "b":"#542139", "l":"#b75d50"}, 4))
     for x,y in [(326,126),(346,106),(376,100),(393,124),(408,148)]:
         body.append(rect(x,y,4,4,GOLD))
-    labels = ["CONTRIBUTIONS", "CURRENT STREAK", "BEST STREAK"]
+    if compact:
+        body = ['<g transform="translate(-180 0)">', *body, '</g>']
+    labels = ["TOTAL", "CURRENT", "BEST"] if compact else ["CONTRIBUTIONS", "CURRENT STREAK", "BEST STREAK"]
     for i,(title, value) in enumerate(zip(labels, values)):
-        center = 130 + 230*i
+        center = 65 + 115*i if compact else 130 + 230*i
         body.append(arcade(center, 26, title, [LILAC,GOLD,LILAC][i], 2, "middle"))
-        scale = min(6, 180 // (len(str(value))*6))
+        scale = min(3, 100 // (len(str(value))*6)) if compact else min(6, 180 // (len(str(value))*6))
         body.append(arcade(center, 55, value, CREAM, scale, "middle"))
-        if i:
+        if compact:
+            body.append(text(center, 94, "day streak" if i else "contributions", 13, "#f7c9ea", "middle"))
+        elif i:
             unit = "day" if value == 1 else "days"
             body.append(text(center+len(str(value))*18+6, 93, unit, 16, "#f7c9ea"))
     current, best = (f"{n} day" if n == 1 else f"{n} days" for n in values[1:])
     title = f"{values[0]} contributions, current streak {current}, longest streak {best}"
-    return card(title, 720, 198, body)
+    return card(title, 360 if compact else 720, 198, body)
 
 
 if __name__ == "__main__":
     destination = Path(sys.argv[1])
+    streak_values = streaks()
     cards = {
         "activity": activity_card(public_stats()),
         "languages": language_card(languages()),
-        "streaks": streak_card(streaks()),
+        "streaks": streak_card(streak_values),
+        "streaks-mobile": streak_card(streak_values, compact=True),
     }
     for name, svg in cards.items():
         ET.fromstring(svg)

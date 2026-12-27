@@ -79,8 +79,10 @@ I built a workspace around Excalidraw where people can organize boards into coll
 
 <p align="center">
   <picture>
-    <source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar-mobile.svg">
-    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar.svg" width="100%" alt="Daily GitHub contributions over the past year. Brighter tiles indicate more contributions.">
+    <source media="(prefers-reduced-motion: reduce) and (max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar-mobile.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar.svg">
+    <source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/snake-mobile.svg">
+    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/snake.svg" width="100%" alt="A purple pixel snake eats the active days on my GitHub contribution calendar. Brighter tiles indicate more contributions.">
   </picture>
 </p>
 

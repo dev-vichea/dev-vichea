@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from html import escape
 from html.parser import HTMLParser
 from itertools import accumulate
-from math import sin
+from math import ceil, sin
 from pathlib import Path
 from random import Random
 import sys
@@ -196,12 +196,141 @@ def heading(title, seed):
 
 
 LEVELS = ["#352347", "#7851af", "#b579ec", "#ff94c5", "#ffdc8b"]
+GRID_X = 55
+PITCH = 14
+TOP_GRID = 93
+BOTTOM_GRID = 225
 
 
-def calendar_grid(days, start, weeks, top):
+def snake_route(food, columns, compact):
+    """Sweep each week once, turning at the outermost occupied row of either adjacent week."""
+    path = []
+
+    def move_to(x, y):
+        if not path:
+            path.append((x, y))
+            return
+        x0, y0 = path[-1]
+        steps = ceil((abs(x-x0) + abs(y-y0)) / PITCH)
+        for i in range(1, steps+1):
+            path.append((round(x0 + (x-x0)*i/steps), round(y0 + (y-y0)*i/steps)))
+
+    for top in ([TOP_GRID, BOTTOM_GRID] if compact else [TOP_GRID]):
+        weeks = defaultdict(list)
+        for x, y in food.values():
+            if top <= y < top + 7*PITCH:
+                weeks[x].append(y)
+        # Add gentle turns across long gaps where there is no food.
+        for col in range(0, columns, 5):
+            x = GRID_X + 6 + col*PITCH
+            if x not in weeks:
+                weeks[x].append(top + 6 + (2 if col % 2 else 4)*PITCH)
+        right = GRID_X + 6 + (columns-1)*PITCH
+        if right not in weeks:
+            weeks[right].append(top + 6 + 3*PITCH)
+
+        order = sorted(weeks, reverse=not compact or top == BOTTOM_GRID)
+        entry = min(weeks[order[0]])
+        if path:
+            # Connect the two mobile grids outside the last column and its month label.
+            move_to(right + PITCH, path[-1][1])
+            move_to(right + PITCH, entry)
+        move_to(order[0], entry)
+        for i, x in enumerate(order):
+            neighbor = weeks[order[i+1]] if i+1 < len(order) else []
+            turn = min if i % 2 else max
+            move_to(x, path[-1][1])
+            move_to(x, turn(weeks[x] + neighbor))
+    return path
+
+
+def snake_animation(food, columns, compact):
+    """Animate SVG transforms only. The unstyled and reduced-motion views show all days."""
+    if not food:
+        return ""
+    path = snake_route(food, columns, compact)
+    arrivals = {point: i for i, point in enumerate(path)}
+    step = 0.125
+    tail = ["#f3c4ff", "#e5a9ff", "#d68cff", "#c075fa", "#ac57ef", "#9543d8", "#8037b8", "#6e329b"]
+    restore = len(path) + len(tail) + 2
+    cycle = restore + 28
+    duration = cycle * step
+
+    def at(frame):
+        return f"{100 * frame / cycle:.4f}%"
+
+    motion = []
+    turns = []
+    direction = None
+    for i, (x, y) in enumerate(path, start=1):
+        moment = at(i)
+        if i == 1:
+            moment = "0%," + moment
+        elif i == len(path):
+            moment += ",100%"
+        motion.append(f"{moment}{{transform:translate({x}px,{y}px)}}")
+        if i < len(path):
+            nx, ny = path[i]
+            if nx != x:
+                angle = 0 if nx > x else 180
+            else:
+                angle = 90 if ny > y else 270
+            if angle != direction:
+                turns.append(f"{moment}{{transform:rotate({angle}deg)}}")
+                direction = angle
+
+    css = [
+        ".snake,.spark{display:none}",
+        "@media (prefers-reduced-motion: no-preference){",
+        ".snake,.spark{display:inline;opacity:0}",
+        "@keyframes crawl{" + "".join(motion) + "}",
+        f"@keyframes visible{{0%{{opacity:0}}{at(1)},{at(len(path))}{{opacity:1}}{at(len(path)+1)},100%{{opacity:0}}}}",
+        "@keyframes turn{" + "".join(turns) + "}",
+        f".snake{{animation:crawl {duration}s linear infinite,visible {duration}s linear infinite}}",
+        f".face{{animation:turn {duration}s steps(1,end) infinite}}",
+        f"@keyframes pop{{0%{{opacity:0;transform:scale(.5)}}{at(1)}{{opacity:1}}"
+        f"{at(3)},100%{{opacity:0;transform:scale(1.6)}}}}",
+    ]
+    overlay = []
+    for day, (x, y) in food.items():
+        frame = arrivals[x, y] + 1
+        refill = restore + 10*x/(72 + columns*PITCH)
+        key = f"bite{frame}"
+        css.extend([
+            f"@keyframes {key}{{0%,{at(frame-.5)}{{opacity:1}}{at(frame)},{at(refill)}{{opacity:0}}"
+            f"{at(refill+3)},100%{{opacity:1}}}}",
+            f"#day-{day}{{animation:{key} {duration}s linear infinite}}",
+        ])
+        overlay.append(f'<g transform="translate({x} {y})"><g class="spark" '
+                       f'style="animation:pop {duration}s linear {frame*step}s infinite">'
+                       + rect(-8,-8,2,2,PINK) + rect(6,-8,2,2,GOLD)
+                       + rect(-8,6,2,2,LILAC) + rect(6,6,2,2,PINK) + "</g></g>")
+    css.append("}")
+    for i in range(len(tail), 0, -1):
+        size = 14 - 2*((i-1)//2)
+        offset = -size//2
+        tile = rect(offset, offset, size, size, tail[i-1], 3)
+        tile += rect(offset+2, offset+2, size-4, 2, "#ffddfa", 1)
+        overlay.append(f'<g class="snake" style="animation-delay:{i*step}s">{tile}</g>')
+    face = pixels(-9, -9, [
+        "..vvvvvv.....",
+        ".vllwwwlv....",
+        "vlwwbblwwv...",
+        "vlwwbblwwv..t",
+        "vllwwwwllvtt.",
+        "vllwbblwwv..t",
+        "vllwbblwwv...",
+        ".vllllllv....",
+        "..vvvvvv.....",
+    ], {"v":"#7726b3", "l":"#e094ff", "w":"#ffe2ff", "b":INK, "t":PINK}, 2)
+    overlay.append(f'<g class="snake"><g class="face">{face}</g></g>')
+    return "<style>" + "\n".join(css) + "</style>" + "".join(overlay)
+
+
+def calendar_grid(days, start, weeks, top, food):
     # Each column starts on Sunday, including partial weeks at the edges.
     body = []
-    left, step = 55, 14
+    left, step = GRID_X, PITCH
     first_visible = max(start, min(days))
     for row, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
         body.append(text(46, top + row*step + 10, label, 12, "#d6bfec", "end"))
@@ -220,14 +349,18 @@ def calendar_grid(days, start, weeks, top):
             count, level = days[day]
             y = top + row*step
             body.append(f'<g><title>{day} · {count}</title>')
-            body.append(rect(x, y, 11, 11, LEVELS[level], 2))
+            body.append(rect(x, y, 11, 11, LEVELS[0], 2))
             if level:
+                food[day] = (x+6, y+6)
+                body.append(f'<g id="day-{day}">')
+                body.append(rect(x, y, 11, 11, LEVELS[level], 2))
                 body.append(f'<path d="M{x+2} {y+2}h5" stroke="#fff" stroke-opacity=".45"/>')
+                body.append("</g>")
             body.append("</g>")
     return "".join(body)
 
 
-def calendar_card(days, compact=False):
+def calendar_card(days, compact=False, animated=False):
     first, last = min(days), max(days)
     sunday = first - timedelta(days=(first.weekday()+1) % 7)
     weeks = (last - sunday).days // 7 + 1
@@ -248,9 +381,12 @@ def calendar_card(days, compact=False):
                      text(width//2, 34, span, 14, "#e5c6ff", "middle")])
         for i, color in enumerate([PINK, "#c980ce", "#aa65bc", "#764491", "#553169"]):
             body.append(rect(225 + 8*i, 31 - 4*i, 8, 3, color))
-    body.append(calendar_grid(days, sunday, columns, 93))
+    food = {}
+    body.append(calendar_grid(days, sunday, columns, TOP_GRID, food))
     if compact:
-        body.append(calendar_grid(days, sunday+timedelta(weeks=columns), weeks-columns, 225))
+        body.append(calendar_grid(days, sunday+timedelta(weeks=columns), weeks-columns, BOTTOM_GRID, food))
+    if animated:
+        body.append(snake_animation(food, columns, compact))
     footer = 354 if compact else height - 20
     body.append(sparkle(20, footer-10, GOLD))
     summary = f"{active} active days"
@@ -409,6 +545,8 @@ if __name__ == "__main__":
         "streaks-mobile": streak_card(streak_values, compact=True),
         "calendar": calendar_card(days),
         "calendar-mobile": calendar_card(days, compact=True),
+        "snake": calendar_card(days, animated=True),
+        "snake-mobile": calendar_card(days, compact=True, animated=True),
     }
     for name, svg in cards.items():
         ET.fromstring(svg)

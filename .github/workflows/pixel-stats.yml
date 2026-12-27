@@ -37,7 +37,8 @@ jobs:
           else
             git switch --orphan profile-stats
           fi
-          cards=(activity.svg languages.svg streaks.svg streaks-mobile.svg calendar.svg calendar-mobile.svg)
+          cards=(activity.svg languages.svg streaks.svg streaks-mobile.svg
+                 calendar.svg calendar-mobile.svg snake.svg snake-mobile.svg)
           for card in "${cards[@]}"; do
             cp "$RUNNER_TEMP/$card" .
           done

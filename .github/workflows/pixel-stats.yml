@@ -1,0 +1,48 @@
+name: Refresh pixel stats
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/pixel_stats.py
+      - .github/workflows/pixel-stats.yml
+
+concurrency: profile-stats
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Render all three cards before publishing
+        run: |
+          for delay in 0 10 30; do
+            sleep "$delay"
+            if python3 .github/pixel_stats.py "$RUNNER_TEMP"; then
+              exit 0
+            fi
+          done
+          exit 1
+      - name: Publish changed cards on the artwork branch
+        run: |
+          if git ls-remote --exit-code --heads origin profile-stats; then
+            git fetch --depth=1 origin refs/heads/profile-stats
+            git switch -c profile-stats FETCH_HEAD
+          else
+            git switch --orphan profile-stats
+          fi
+          cp "$RUNNER_TEMP"/{activity,languages,streaks}.svg .
+          git add activity.svg languages.svg streaks.svg
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh GitHub activity artwork"
+          git push origin HEAD:refs/heads/profile-stats

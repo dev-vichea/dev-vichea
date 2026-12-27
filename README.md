@@ -77,10 +77,13 @@ I built a workspace around Excalidraw where people can organize boards into coll
 ## ✦ GitHub activity
 
 <p align="center">
-  <img src="https://github-readme-stats.shion.dev/api?username=dev-vichea&amp;hide_rank=true&amp;include_all_commits=true&amp;show_icons=true&amp;bg_color=151021&amp;border_color=885B99&amp;border_radius=14&amp;title_color=E9C1FD&amp;text_color=F5EAFB&amp;icon_color=F28CBD&amp;custom_title=Public%20activity&amp;disable_animations=true&amp;hide=issues,contribs&amp;card_width=350&amp;line_height=30" width="350" alt="Public GitHub stars, commits, and pull requests">
-  <img src="https://github-readme-stats.shion.dev/api/top-langs/?username=dev-vichea&amp;layout=compact&amp;langs_count=6&amp;card_width=350&amp;bg_color=151021&amp;border_color=885B99&amp;border_radius=14&amp;title_color=E9C1FD&amp;text_color=F5EAFB&amp;disable_animations=true" width="350" alt="Most used languages by code size in public repositories">
+  <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/activity.svg" width="350" alt="Public GitHub stars, commits, and pull requests">
+  <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/languages.svg" width="350" alt="Top six languages by code size in public repositories">
 </p>
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com/?user=dev-vichea&amp;background=151021&amp;border=885B99&amp;border_radius=14&amp;stroke=654572&amp;ring=D3ABF8&amp;fire=F28CBD&amp;currStreakNum=FFF2FF&amp;sideNums=FFF2FF&amp;currStreakLabel=E9C1FD&amp;sideLabels=E9C1FD&amp;dates=CAB3DE&amp;disable_animations=true" width="495" alt="Total GitHub contributions, current streak, and longest streak">
+  <picture>
+    <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks-mobile.svg">
+    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks.svg" width="704" alt="Total GitHub contributions, current streak, and longest streak">
+  </picture>
 </p>

@@ -1,18 +1,75 @@
-# 💫 About Me:
-Software Development student focusing on mobile application development with Flutter & Dart. Passionate about building responsive user interfaces, working with RESTful APIs, and connecting client applications to database backends.
+<p align="center">
+  <img src="./assets/vichea.svg" width="100%" alt="Vichea Chheng · Software development student · Flutter, Python, TypeScript">
+</p>
 
+<p align="center">
+  <a href="mailto:vicheachheng001@gmail.com"><img src="./assets/email.svg" height="23" alt="Email"></a> &nbsp;
+  <a href="https://github.com/dev-vichea?tab=repositories"><img src="./assets/github.svg" height="23" alt="Repositories"></a> &nbsp;
+  <a href="https://facebook.com/vichea.owo"><img src="./assets/facebook.svg" height="23" alt="Facebook"></a>
+</p>
 
-## 🌐 Socials:
-[![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?logo=Facebook&logoColor=white)](https://facebook.com/vichea.owo) [![email](https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white)](mailto:vicheachheng001@gmail.com) 
+## ✦ About me
 
-# 💻 Tech Stack:
-![Dart](https://img.shields.io/badge/dart-%230175C2.svg?style=for-the-badge&logo=dart&logoColor=white) ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E) ![Kotlin](https://img.shields.io/badge/kotlin-%237F52FF.svg?style=for-the-badge&logo=kotlin&logoColor=white) ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white) ![Java](https://img.shields.io/badge/java-%23ED8B00.svg?style=for-the-badge&logo=openjdk&logoColor=white) ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![C++](https://img.shields.io/badge/c++-%2300599C.svg?style=for-the-badge&logo=c%2B%2B&logoColor=white) ![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white) ![Swift](https://img.shields.io/badge/swift-F54A2A?style=for-the-badge&logo=swift&logoColor=white) ![Python](https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54) ![PHP](https://img.shields.io/badge/php-%23777BB4.svg?style=for-the-badge&logo=php&logoColor=white) ![Windows Terminal](https://img.shields.io/badge/Windows%20Terminal-%234D4D4D.svg?style=for-the-badge&logo=windows-terminal&logoColor=white) ![Objective-C](https://img.shields.io/badge/OBJECTIVE--C-%233A95E3.svg?style=for-the-badge&logo=apple&logoColor=white) ![Markdown](https://img.shields.io/badge/markdown-%23000000.svg?style=for-the-badge&logo=markdown&logoColor=white) ![Firebase](https://img.shields.io/badge/firebase-%23039BE5.svg?style=for-the-badge&logo=firebase) ![Oracle](https://img.shields.io/badge/Oracle-F80000?style=for-the-badge&logo=oracle&logoColor=white) ![AWS](https://img.shields.io/badge/AWS-%23FF9900.svg?style=for-the-badge&logo=amazon-aws&logoColor=white) ![Vercel](https://img.shields.io/badge/vercel-%23000000.svg?style=for-the-badge&logo=vercel&logoColor=white) ![Render](https://img.shields.io/badge/Render-%46E3B7.svg?style=for-the-badge&logo=render&logoColor=white) ![Google Cloud](https://img.shields.io/badge/GoogleCloud-%234285F4.svg?style=for-the-badge&logo=google-cloud&logoColor=white) ![Expo](https://img.shields.io/badge/expo-1C1E24?style=for-the-badge&logo=expo&logoColor=#D04A37) ![Express.js](https://img.shields.io/badge/express.js-%23404d59.svg?style=for-the-badge&logo=express&logoColor=%2361DAFB) ![Flutter](https://img.shields.io/badge/Flutter-%2302569B.svg?style=for-the-badge&logo=Flutter&logoColor=white) ![Laravel](https://img.shields.io/badge/laravel-%23FF2D20.svg?style=for-the-badge&logo=laravel&logoColor=white) ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) ![NodeJS](https://img.shields.io/badge/node.js-6DA55F?style=for-the-badge&logo=node.js&logoColor=white) ![React Native](https://img.shields.io/badge/react_native-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB) ![MySQL](https://img.shields.io/badge/mysql-4479A1.svg?style=for-the-badge&logo=mysql&logoColor=white) ![Postgres](https://img.shields.io/badge/postgres-%23316192.svg?style=for-the-badge&logo=postgresql&logoColor=white) ![SQLite](https://img.shields.io/badge/sqlite-%2307405e.svg?style=for-the-badge&logo=sqlite&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-%234ea94b.svg?style=for-the-badge&logo=mongodb&logoColor=white) ![Figma](https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white) ![Canva](https://img.shields.io/badge/Canva-%2300C4CC.svg?style=for-the-badge&logo=Canva&logoColor=white) ![Git](https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/github-%23121011.svg?style=for-the-badge&logo=github&logoColor=white) ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
-# 📊 GitHub Stats:
-![](https://github-readme-stats.shion.dev/api?username=dev-vichea&theme=dark&hide_border=false&include_all_commits=true&count_private=false)<br/>
-![](https://streak-stats.demolab.com/?user=dev-vichea&theme=dark&hide_border=false)<br/>
-![](https://github-readme-stats.shion.dev/api/top-langs/?username=dev-vichea&theme=dark&hide_border=false&include_all_commits=true&count_private=false&layout=compact)
+**សួស្តី! I’m Vichea Chheng**, a software development student. I build mobile apps with Flutter and tools that understand Khmer.
 
----
-[![](https://komarev.com/ghpvc/?username=dev-vichea&icon=0&color=0)](https://visitcount.itsvg.in)
+One number connects two of my projects. **Khmer Math Lab** reads `១០០` as `100` so it can solve an equation. **SpeechLab Khmer** turns `100` into `មួយរយ` so a voice can read it aloud.
 
-<!-- Proudly created with GPRM ( https://gprm.itsvg.in ) -->
+## ✦ Tech stack
+
+<p align="center">
+  <img src="./assets/tools-1.svg" width="350" alt="Flutter, Dart, Python, TypeScript">
+  <img src="./assets/tools-2.svg" width="350" alt="React, Laravel, Supabase, Git">
+</p>
+
+## ✦ Featured projects
+
+<p align="center">
+  <a href="https://github.com/dev-vichea/speechlab-khmer"><img src="./assets/speechlab.svg" width="350" alt="SpeechLab Khmer · View repository"></a>
+  <a href="https://github.com/dev-vichea/math-master-fullstack"><img src="./assets/math.svg" width="350" alt="Khmer Math Lab · View repository"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/dev-vichea/kwizz-app"><img src="./assets/kwizz.svg" width="350" alt="Kwizz · View repository"></a>
+  <a href="https://github.com/dev-vichea/drawo-v1"><img src="./assets/drawo.svg" width="350" alt="Drawo · View repository"></a>
+</p>
+
+<details>
+<summary><strong>SpeechLab Khmer</strong> · How it works</summary>
+
+I extended Voice Studio with a local library of six Khmer voice profiles. The text processor expands numbers into words and keeps Khmer characters together when splitting long passages.
+
+[Explore the Khmer text tests](https://github.com/dev-vichea/speechlab-khmer/blob/main/backend/tests/test_khmer_text.py)
+
+</details>
+
+<details>
+<summary><strong>Khmer Math Lab</strong> · How it works</summary>
+
+A student can type `ដោះស្រាយ ២x + ៥ = ១៥`. The parser recognizes the request to solve an equation and converts the Khmer digits before sending the expression to SymPy.
+
+[Explore the parser tests](https://github.com/dev-vichea/math-master-fullstack/blob/main/backend/tests/integration/test_khmer_pipeline.py)
+
+</details>
+
+<details>
+<summary><strong>Kwizz</strong> · How it works</summary>
+
+The Flutter app pulls trivia questions from Open Trivia DB. It awards extra points for quick answers and correct streaks, then saves each result to Supabase.
+
+[Explore quiz scoring](https://github.com/dev-vichea/kwizz-app/blob/main/lib/providers/quiz_provider.dart)
+
+</details>
+
+<details>
+<summary><strong>Drawo</strong> · How it works</summary>
+
+I built a workspace around Excalidraw where people can organize boards into collections, mark favorites, and return to their sketches.
+
+[Explore the workspace code](https://github.com/dev-vichea/drawo-v1/blob/main/excalidraw-app/data/DrawoWorkspace.ts)
+
+</details>
+
+### More from my workspace
+
+- [Mekong](https://github.com/dev-vichea/logistic-saas) · A workspace for logistics teams to manage partners, contacts, and locations.
+- [CDC Excel Matcher](https://github.com/dev-vichea/cdc_excel_matcher_v1) · A tool that matches invoice items to a master list and preserves formulas when updating stock sheets.

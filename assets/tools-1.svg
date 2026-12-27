@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 124" width="468" height="124" role="img">
+<title>Flutter, Dart, Python, TypeScript</title>
+<rect x="0" y="0" width="468" height="124" rx="12" fill="#100e1c" stroke="none" stroke-width="1"/><g transform="translate(0 0)"><rect x="18" y="2" width="82" height="82" rx="16" fill="#1a142b" stroke="#5d426f" stroke-width="2"/><g transform="translate(30.5 14)"><g shape-rendering="crispEdges" transform="scale(3)">
+<path fill="#85deed" d="M10 2h3v1H10ZM9 3h4v1H9ZM8 4h5v1H8ZM7 5h5v1H7ZM6 6h5v1H6ZM5 7h8v1H5ZM4 8h9v1H4ZM3 9h10v1H3ZM3 10h1v1H3ZM7 10h5v1H7ZM3 11h1v1H3ZM6 11h5v1H6ZM6 12h4v1H6ZM6 13h3v1H6Z"/>
+<path fill="#3d8ebf" d="M4 10h3v1H4ZM4 11h2v1H4ZM4 12h2v1H4ZM5 13h1v1H5ZM9 13h1v1H9ZM6 14h5v1H6ZM7 15h5v1H7ZM8 16h4v1H8ZM9 17h3v1H9Z"/>
+</g></g><text x="59" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="19" letter-spacing="0" fill="#ead8fd" text-anchor="middle">Flutter</text></g>
+<g transform="translate(117 0)"><rect x="18" y="2" width="82" height="82" rx="16" fill="#1a142b" stroke="#5d426f" stroke-width="2"/><g transform="translate(30.5 14)"><g shape-rendering="crispEdges" transform="scale(3)">
+<path fill="#80dbfa" d="M8 2h1v1H8ZM7 3h3v1H7ZM6 4h5v1H6ZM5 5h7v1H5ZM4 6h9v1H4ZM5 7h9v1H5Z"/>
+<path fill="#1472a2" d="M3 7h2v1H3ZM3 8h3v1H3ZM4 9h3v1H4ZM5 10h3v1H5ZM6 11h3v1H6ZM7 12h3v1H7ZM8 13h3v1H8ZM9 14h3v1H9ZM10 15h3v1H10ZM11 16h3v1H11ZM12 17h2v1H12Z"/>
+<path fill="#2585cb" d="M2 8h1v1H2ZM6 8h9v1H6ZM2 9h2v1H2ZM7 9h9v1H7ZM2 10h3v1H2ZM8 10h8v1H8ZM2 11h4v1H2ZM9 11h7v1H9ZM2 12h5v1H2ZM10 12h6v1H10ZM2 13h6v1H2ZM11 13h5v1H11ZM2 14h7v1H2ZM12 14h4v1H12ZM2 15h8v1H2ZM13 15h3v1H13Z"/>
+</g></g><text x="59" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="19" letter-spacing="0" fill="#ead8fd" text-anchor="middle">Dart</text></g>
+<g transform="translate(234 0)"><rect x="18" y="2" width="82" height="82" rx="16" fill="#1a142b" stroke="#5d426f" stroke-width="2"/><g transform="translate(30.5 14)"><g shape-rendering="crispEdges" transform="scale(3)">
+<path fill="#64ace4" d="M5 2h9v1H5ZM5 3h9v1H5ZM5 4h2v1H5ZM8 4h6v1H8ZM5 5h9v1H5ZM2 6h11v1H2ZM2 7h11v1H2ZM2 8h11v1H2ZM2 9h4v1H2ZM2 10h3v1H2ZM2 11h3v1H2ZM2 12h3v1H2Z"/>
+<path fill="#170e2d" d="M7 4h1v1H7ZM11 14h1v1H11Z"/>
+<path fill="#ffd185" d="M13 6h4v1H13ZM13 7h4v1H13ZM13 8h4v1H13ZM13 9h4v1H13ZM5 10h12v1H5ZM5 11h12v1H5ZM5 12h12v1H5ZM5 13h9v1H5ZM5 14h6v1H5ZM12 14h2v1H12ZM5 15h9v1H5ZM5 16h9v1H5Z"/>
+</g></g><text x="59" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="19" letter-spacing="0" fill="#ead8fd" text-anchor="middle">Python</text></g>
+<g transform="translate(351 0)"><rect x="18" y="2" width="82" height="82" rx="16" fill="#1a142b" stroke="#5d426f" stroke-width="2"/><g transform="translate(30.5 14)"><g shape-rendering="crispEdges" transform="scale(3)">
+<path fill="#3468b0" d="M2 2h15v1H2ZM2 3h15v1H2ZM2 4h15v1H2ZM2 5h15v1H2ZM2 6h15v1H2ZM2 7h15v1H2ZM2 8h15v1H2ZM2 9h15v1H2ZM2 10h15v1H2ZM2 11h15v1H2ZM2 12h15v1H2ZM2 13h15v1H2ZM2 14h15v1H2ZM2 15h15v1H2ZM2 16h15v1H2Z"/>
+</g></g><text x="63" y="56" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" letter-spacing="0" fill="#fff" text-anchor="middle">TS</text><text x="59" y="111" font-family="Arial, Helvetica, sans-serif" font-weight="600" font-size="19" letter-spacing="0" fill="#ead8fd" text-anchor="middle">TypeScript</text></g>
+</svg>

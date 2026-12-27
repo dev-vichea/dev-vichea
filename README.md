@@ -17,20 +17,17 @@ One number connects two of my projects. **Khmer Math Lab** reads `១០០` as 
 ## ✦ Tech stack
 
 <p align="center">
-  <img src="./assets/tools-1.svg" width="350" alt="Flutter, Dart, Python, TypeScript">
-  <img src="./assets/tools-2.svg" width="350" alt="React, Laravel, Supabase, Git">
+  <picture><source media="(max-width: 920px)" srcset="./assets/tools-1.svg" width="100%"><img src="./assets/tools-1.svg" width="50%" alt="Flutter, Dart, Python, TypeScript"></picture><picture><source media="(max-width: 920px)" srcset="./assets/tools-2.svg" width="100%"><img src="./assets/tools-2.svg" width="50%" alt="React, Laravel, Supabase, Git"></picture>
 </p>
 
 ## ✦ Featured projects
 
 <p align="center">
-  <a href="https://github.com/dev-vichea/speechlab-khmer"><img src="./assets/speechlab.svg" width="350" alt="SpeechLab Khmer · View repository"></a>
-  <a href="https://github.com/dev-vichea/math-master-fullstack"><img src="./assets/math.svg" width="350" alt="Khmer Math Lab · View repository"></a>
+  <a href="https://github.com/dev-vichea/speechlab-khmer"><picture><source media="(max-width: 920px)" srcset="./assets/speechlab.svg" width="100%"><img src="./assets/speechlab.svg" width="50%" alt="SpeechLab Khmer · View repository"></picture></a><a href="https://github.com/dev-vichea/math-master-fullstack"><picture><source media="(max-width: 920px)" srcset="./assets/math.svg" width="100%"><img src="./assets/math.svg" width="50%" alt="Khmer Math Lab · View repository"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/dev-vichea/kwizz-app"><img src="./assets/kwizz.svg" width="350" alt="Kwizz · View repository"></a>
-  <a href="https://github.com/dev-vichea/drawo-v1"><img src="./assets/drawo.svg" width="350" alt="Drawo · View repository"></a>
+  <a href="https://github.com/dev-vichea/kwizz-app"><picture><source media="(max-width: 920px)" srcset="./assets/kwizz.svg" width="100%"><img src="./assets/kwizz.svg" width="50%" alt="Kwizz · View repository"></picture></a><a href="https://github.com/dev-vichea/drawo-v1"><picture><source media="(max-width: 920px)" srcset="./assets/drawo.svg" width="100%"><img src="./assets/drawo.svg" width="50%" alt="Drawo · View repository"></picture></a>
 </p>
 
 <details>
@@ -77,13 +74,19 @@ I built a workspace around Excalidraw where people can organize boards into coll
 ## ✦ GitHub activity
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/activity.svg" width="350" alt="Public GitHub stars, commits, and pull requests">
-  <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/languages.svg" width="350" alt="Top six languages by code size in public repositories">
+  <picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/activity.svg" width="100%"><img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/activity.svg" width="50%" alt="Public GitHub stars, commits, and pull requests"></picture><picture><source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/languages.svg" width="100%"><img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/languages.svg" width="50%" alt="Top six languages by code size in public repositories"></picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks-mobile.svg">
-    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks.svg" width="704" alt="Total GitHub contributions, current streak, and longest streak">
+    <source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar-mobile.svg">
+    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/calendar.svg" width="100%" alt="Daily GitHub contributions over the past year. Brighter tiles indicate more contributions.">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 920px)" srcset="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks-mobile.svg">
+    <img src="https://raw.githubusercontent.com/dev-vichea/dev-vichea/profile-stats/streaks.svg" width="100%" alt="Total GitHub contributions, current streak, and longest streak">
   </picture>
 </p>

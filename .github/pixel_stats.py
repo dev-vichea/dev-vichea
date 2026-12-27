@@ -1,7 +1,9 @@
-"""Render the profile's three SVGs from the public stats used by the README."""
+"""Render the profile cards and calendar from public GitHub activity."""
 
 from collections import defaultdict
+from datetime import date, timedelta
 from html import escape
+from html.parser import HTMLParser
 from itertools import accumulate
 from math import sin
 from pathlib import Path
@@ -61,6 +63,50 @@ def streaks():
     return [columns[name] for name in ("Total Contributions", "Current Streak", "Longest Streak")]
 
 
+class ContributionTable(HTMLParser):
+    """Pair the public calendar's dated cells with their accessible counts."""
+
+    def __init__(self):
+        super().__init__()
+        self.cells = {}
+        self.days = {}
+        self.tooltip = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "td" and "data-date" in attrs and "data-level" in attrs:
+            self.cells[attrs["id"]] = (date.fromisoformat(attrs["data-date"]), int(attrs["data-level"]))
+        elif tag == "tool-tip":
+            self.tooltip = self.cells.get(attrs.get("for"))
+
+    def handle_data(self, data):
+        if self.tooltip and "contribution" in data:
+            day, level = self.tooltip
+            value = data.split()[0]
+            count = 0 if value == "No" else number(value)
+            if level not in range(5) or (count == 0) != (level == 0):
+                raise ValueError(f"Invalid contribution level on {day}")
+            self.days[day] = (count, level)
+
+    def handle_endtag(self, tag):
+        if tag == "tool-tip":
+            self.tooltip = None
+
+
+def contributions():
+    url = f"https://github.com/users/{USER}/contributions"
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; dev-vichea GitHub profile)",
+                                    "Accept-Language": "en-US"})
+    table = ContributionTable()
+    with urlopen(request, timeout=30) as response:
+        table.feed(response.read().decode())
+    days = table.days
+    if (len(days) != len(table.cells) or not 364 <= len(days) <= 372
+            or (max(days) - min(days)).days + 1 != len(days)):
+        raise ValueError("Incomplete GitHub contribution calendar")
+    return days
+
+
 def rect(x, y, width, height, fill, radius=0):
     return f'<rect x="{x}" y="{y}" width="{width}" height="{height}" rx="{radius}" fill="{fill}"/>'
 
@@ -105,8 +151,9 @@ def arcade(x, y, value, color, scale=2, anchor="start"):
     return pixels(x, y, rows, {"1": color}, scale)
 
 
-def card(title, width, height, body):
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img">
+def card(title, width, height, body, padding=0):
+    outer_width, outer_height = width + 2*padding, height + 2*padding
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-padding} {-padding} {outer_width} {outer_height}" width="{outer_width}" height="{outer_height}" role="img">
 <title>{escape(title)}</title>
 <defs>
   <linearGradient id="sky" x2="0" y2="1">
@@ -148,6 +195,78 @@ def heading(title, seed):
     return body
 
 
+LEVELS = ["#352347", "#7851af", "#b579ec", "#ff94c5", "#ffdc8b"]
+
+
+def calendar_grid(days, start, weeks, top):
+    # Each column starts on Sunday, including partial weeks at the edges.
+    body = []
+    left, step = 55, 14
+    first_visible = max(start, min(days))
+    for row, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
+        body.append(text(46, top + row*step + 10, label, 12, "#d6bfec", "end"))
+    last_label = -4
+    for col in range(weeks):
+        x = left + col*step
+        sunday = start + timedelta(weeks=col)
+        for row in range(7):
+            day = sunday + timedelta(days=row)
+            if day not in days:
+                continue
+            month_start = day.day == 1 or (day == first_visible and day.day <= 14)
+            if month_start and col - last_label >= 3 and col < weeks - 1:
+                body.append(text(x, top - 9, day.strftime("%b"), 12, "#f2d8fb"))
+                last_label = col
+            count, level = days[day]
+            y = top + row*step
+            body.append(f'<g><title>{day} · {count}</title>')
+            body.append(rect(x, y, 11, 11, LEVELS[level], 2))
+            if level:
+                body.append(f'<path d="M{x+2} {y+2}h5" stroke="#fff" stroke-opacity=".45"/>')
+            body.append("</g>")
+    return "".join(body)
+
+
+def calendar_card(days, compact=False):
+    first, last = min(days), max(days)
+    sunday = first - timedelta(days=(first.weekday()+1) % 7)
+    weeks = (last - sunday).days // 7 + 1
+    columns = (weeks + 1)//2 if compact else weeks
+    width = 72 + 14*columns
+    height = 404 if compact else 254
+    total = sum(count for count, _ in days.values())
+    active = sum(count > 0 for count, _ in days.values())
+    peak = max(days, key=lambda day: (days[day][0], day))
+    span = f"{first:%b %d, %Y} – {last:%b %d, %Y}"
+    clear = [(10,10,185,46), (width-185,10,width,46), (width//2-106,18,width//2+106,41)]
+    body = [stars(width, 54, 23, clear),
+            arcade(20, 21, "CONTRIBUTIONS", CREAM),
+            text(width-20, 35, f"{total:,} in the last year", 16, GOLD, "end"),
+            rect(0, 54, width, 2, "#83509a"), rect(0, 56, width, height-56, INK)]
+    if not compact:
+        body.extend([sparkle(215, 30, PINK), sparkle(width-230, 32, LILAC),
+                     text(width//2, 34, span, 14, "#e5c6ff", "middle")])
+        for i, color in enumerate([PINK, "#c980ce", "#aa65bc", "#764491", "#553169"]):
+            body.append(rect(225 + 8*i, 31 - 4*i, 8, 3, color))
+    body.append(calendar_grid(days, sunday, columns, 93))
+    if compact:
+        body.append(calendar_grid(days, sunday+timedelta(weeks=columns), weeks-columns, 225))
+    footer = 354 if compact else height - 20
+    body.append(sparkle(20, footer-10, GOLD))
+    summary = f"{active} active days"
+    if total:
+        summary += f"   ·   Peak of {days[peak][0]} on {peak:%b %d}"
+    body.append(text(39, footer, summary, 14, "#f0dcff"))
+    if compact:
+        body.append(text(20, height-20, span, 12, "#dcc2ec"))
+    legend = width-151
+    body.append(text(legend-9, height-20, "Less", 13, LILAC, "end"))
+    for level, color in enumerate(LEVELS):
+        body.append(rect(legend + level*16, height-31, 13, 13, color, 2))
+    body.append(text(legend+86, height-20, "More", 13, LILAC))
+    return card(f"{total} contributions · {span} · {summary}", width, height, body)
+
+
 ICONS = [
     [".....y.....", "....ywy....", "....ywy....", "yyyywwwyyyy", ".ywwwwwwwy.", "..oyyyyyo..",
      "...yyyyy...", "..oyyyyyo..", "..yyy.yyy..", "..yo...oy..", "..o.....o.."],
@@ -167,7 +286,7 @@ def activity_card(counts):
         body += [rect(14, top, 332, 40, "#241737", 6), pixels(25, top+9, ICONS[i], colors)]
         body.append(text(61, top+26, title, 17))
         body.append(arcade(331, top+10, count, [GOLD,LILAC,MINT][i], 3, "end"))
-    return card(", ".join(f"{name} {n}" for name,n in zip(labels,counts)), 360, 212, body)
+    return card(", ".join(f"{name} {n}" for name,n in zip(labels,counts)), 360, 212, body, padding=3)
 
 
 def language_card(items):
@@ -184,7 +303,7 @@ def language_card(items):
         body.append(pixels(x, y-11, [".xx.", "xxxx", "xxxx", ".xx."], {"x":shades[i]}, 3))
         body.append(text(x+18, y, name, min(15, 158 / len(name))))
         body.append(text(x+151, y, f"{share:.1f}%", 14, shades[i], "end"))
-    return card(", ".join(f"{name} {share}%" for name,share in items), 360, 212, body)
+    return card(", ".join(f"{name} {share}%" for name,share in items), 360, 212, body, padding=3)
 
 
 def landscape(compact):
@@ -261,7 +380,7 @@ def streak_card(values, compact=False):
         body.append(rect(x,y,4,4,GOLD))
     if compact:
         body = ['<g transform="translate(-180 0)">', *body, '</g>']
-    labels = ["TOTAL", "CURRENT", "BEST"] if compact else ["CONTRIBUTIONS", "CURRENT STREAK", "BEST STREAK"]
+    labels = ["ALL TIME", "CURRENT", "BEST"] if compact else ["ALL TIME", "CURRENT STREAK", "BEST STREAK"]
     for i,(title, value) in enumerate(zip(labels, values)):
         center = 65 + 115*i if compact else 130 + 230*i
         body.append(arcade(center, 26, title, [LILAC,GOLD,LILAC][i], 2, "middle"))
@@ -269,7 +388,9 @@ def streak_card(values, compact=False):
         body.append(arcade(center, 55, value, CREAM, scale, "middle"))
         if compact:
             body.append(text(center, 94, "day streak" if i else "contributions", 13, "#f7c9ea", "middle"))
-        elif i:
+        elif i == 0:
+            body.append(text(center, 109, "contributions", 15, "#f7c9ea", "middle"))
+        else:
             unit = "day" if value == 1 else "days"
             body.append(text(center+len(str(value))*18+6, 93, unit, 16, "#f7c9ea"))
     current, best = (f"{n} day" if n == 1 else f"{n} days" for n in values[1:])
@@ -280,11 +401,14 @@ def streak_card(values, compact=False):
 if __name__ == "__main__":
     destination = Path(sys.argv[1])
     streak_values = streaks()
+    days = contributions()
     cards = {
         "activity": activity_card(public_stats()),
         "languages": language_card(languages()),
         "streaks": streak_card(streak_values),
         "streaks-mobile": streak_card(streak_values, compact=True),
+        "calendar": calendar_card(days),
+        "calendar-mobile": calendar_card(days, compact=True),
     }
     for name, svg in cards.items():
         ET.fromstring(svg)

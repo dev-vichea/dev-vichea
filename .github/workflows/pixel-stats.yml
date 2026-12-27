@@ -37,8 +37,11 @@ jobs:
           else
             git switch --orphan profile-stats
           fi
-          cp "$RUNNER_TEMP"/{activity,languages,streaks,streaks-mobile}.svg .
-          git add activity.svg languages.svg streaks.svg streaks-mobile.svg
+          cards=(activity.svg languages.svg streaks.svg streaks-mobile.svg calendar.svg calendar-mobile.svg)
+          for card in "${cards[@]}"; do
+            cp "$RUNNER_TEMP/$card" .
+          done
+          git add -- "${cards[@]}"
           if git diff --cached --quiet; then
             exit 0
           fi

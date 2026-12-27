@@ -20,8 +20,11 @@ const mono = 'Menlo, Consolas, monospace';
 function box(x,y,w,h,r,color,stroke='none',sw=1) {
   return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
 }
-function svg(w,h,title,body) {
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w+'" height="'+h+'" role="img">\n<title>'+escape(title)+'</title>\n'+body+'\n</svg>';
+function svg(w,h,title,body,padding=0) {
+  const width = w + 2 * padding;
+  const height = h + 2 * padding;
+  const viewBox = [-padding, -padding, width, height].join(' ');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" width="'+width+'" height="'+height+'" role="img">\n<title>'+escape(title)+'</title>\n'+body+'\n</svg>';
 }
 // Small grid of colored cells. Merge horizontal runs to keep the SVG paths compact.
 let W,H,grid;
@@ -278,7 +281,7 @@ function card(slug,name,artist,base,stack,lines){
   body+=box(23,318,187,35,8,'#d3abf8')+label(36,342,17,'View repository','#261339',700);
   body+='<path d="M182 341l12-12m-12 0h12v12" stroke="#261339" stroke-width="2.4" fill="none"/>';
   body+=box(1.5,1.5,477,369,15,'none','#885b99',3);
-  write(slug,svg(480,372,name+' — '+lines.join(' '),body));
+  write(slug,svg(480,372,name+' — '+lines.join(' '),body,4));
 }
 card('speechlab','SpeechLab Khmer',microphone,'#342049','PYTHON  /  TYPESCRIPT',['Turn Khmer text into speech with six','voice profiles that run locally.']);
 card('math','Khmer Math Lab',book,'#2c2054','PYTHON  /  SYMPY',['Enter an equation in Khmer and follow','the solution step by step.']);

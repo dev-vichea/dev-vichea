@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="./assets/vichea.svg" width="100%" alt="Vichea Chheng · Software development student · Flutter, Python, TypeScript">
+  <a href="https://vicheachheng.dev">
+    <img src="./assets/vichea.svg" width="100%" alt="Visit Vichea Chheng’s portfolio · Flutter, Python, TypeScript">
+  </a>
 </p>
 
 <p align="center">
